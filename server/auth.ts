@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
-import { authDb, UserRecord } from './database.ts';
+import { authDb, type UserRecord } from './database.ts';
 
 export interface AuthenticatedRequest extends Request {
   user?: UserRecord;
