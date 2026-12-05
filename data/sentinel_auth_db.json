@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "usr_admin_001",
+      "full_name": "Sentinel System Administrator",
+      "email": "admin@sentinel.ai",
+      "password_hash": "$2b$12$ziKiJcl8pFwIskMyEqArj.KqvkkbZ3UFKnb.hK3bhMnUz3GZaugMW",
+      "role": "admin",
+      "is_active": true,
+      "created_at": "2026-01-01T00:00:00.000Z",
+      "updated_at": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "usr_analyst_002",
+      "full_name": "Clinical ML Reliability Analyst",
+      "email": "analyst@sentinel.ai",
+      "password_hash": "$2b$12$dsVir41iefIgFf0qi5yB1.9QgZW41SsL2kKo1liGh0LywZmgNRnNS",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-02-15T00:00:00.000Z",
+      "updated_at": "2026-02-15T00:00:00.000Z"
+    },
+    {
+      "id": "usr_1793327128208_epeev",
+      "full_name": "Dr. Jane Test",
+      "email": "test_engineer_1793327127699@sentinel.ai",
+      "password_hash": "$2b$12$3raHVUtj.2I0PAANQiK0X.eJrVzkxBd4uNEhdiIZqWoH4XATWSMvW",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-10-30T02:25:28.208Z",
+      "updated_at": "2026-10-30T02:25:28.208Z"
+    },
+    {
+      "id": "usr_1793327183892_oy92x",
+      "full_name": "Dr. Jane Test",
+      "email": "test_engineer_1793327183421@sentinel.ai",
+      "password_hash": "$2b$12$3x3P.abh/rmKEgs8U8XQUOPy0gVGpTDJBtCfk3UMs6fyJa5jFYvdm",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-10-30T02:26:23.892Z",
+      "updated_at": "2026-10-30T02:26:23.892Z"
+    },
+    {
+      "id": "usr_1793327519666_cjqfc",
+      "full_name": "Dr. Jane Test",
+      "email": "test_engineer_1793327519197@sentinel.ai",
+      "password_hash": "$2b$12$MGKXhI/Rk03tpTXo1oN12.TgH72VeXHtEubfLQ3pL292uDhOEgTYy",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-10-30T02:31:59.666Z",
+      "updated_at": "2026-10-30T02:31:59.666Z"
+    },
+    {
+      "id": "usr_1793329617370_o09j5",
+      "full_name": "Dr. Jane Test",
+      "email": "test_engineer_1793329616930@sentinel.ai",
+      "password_hash": "$2b$12$PCkJ.gWga9s8pwHRcoRGb.OkGihpyHYMfWLrRURhQ5sPlVKEWZARS",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-10-30T03:06:57.370Z",
+      "updated_at": "2026-10-30T03:06:57.370Z"
+    },
+    {
+      "id": "usr_1793378737374_g10ew",
+      "full_name": "Dr. Jane Test",
+      "email": "test_engineer_1793378736776@sentinel.ai",
+      "password_hash": "$2b$12$L3dG7rDX9tsHTxjcI75KY.Q7Nn1Ugti/hR53rOz3miHC6x6yPLYtK",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-10-30T16:45:37.374Z",
+      "updated_at": "2026-10-30T16:45:37.374Z"
+    },
+    {
+      "id": "usr_1796495561220_3cien",
+      "full_name": "Sakthipandi",
+      "email": "sakthipandi.official@gmail.com",
+      "password_hash": "$2b$12$80v0bOzTfokKNkIsbI8UoeL6OHac4KLZ3VoiBBCRSMi/gftJfXZP6",
+      "role": "user",
+      "is_active": true,
+      "created_at": "2026-12-05T18:32:41.220Z",
+      "updated_at": "2026-12-05T18:32:41.220Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "stnl_5eoufdponhrmxar2mmh3whcdn7srvq",
+      "user_id": "usr_1796495561220_3cien",
+      "expires_at": "2026-12-06T18:32:41.225Z",
+      "created_at": "2026-12-05T18:32:41.225Z",
+      "remember_me": false
+    }
+  ],
+  "password_resets": [],
+  "login_attempts": {}
+}
