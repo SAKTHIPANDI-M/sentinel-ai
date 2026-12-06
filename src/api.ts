@@ -11,15 +11,23 @@ import {
   HiddenFailureRadarResponse,
 } from './types';
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || ''
+).replace(/\/+$/, '');
+
+function apiUrl(path: string) {
+  return `${API_BASE_URL}${path}`;
+}
+
 export const api = {
   async getHealth(): Promise<any> {
-    const res = await fetch('/api/v1/health');
+    const res = await fetch(apiUrl('/api/v1/health'));
     if (!res.ok) throw new Error('Health check failed');
     return res.json();
   },
 
   async getModels(): Promise<ModelRecord[]> {
-    const res = await fetch('/api/v1/models');
+    const res = await fetch(apiUrl('/api/v1/models'));
     if (!res.ok) throw new Error('Failed to fetch models');
     return res.json();
   },
@@ -138,13 +146,13 @@ export const api = {
   },
 
   async getAuditLogs(): Promise<AuditLog[]> {
-    const res = await fetch('/api/v1/audit-logs');
+    const res = await fetch(apiUrl('/api/v1/audit-logs'));
     if (!res.ok) throw new Error('Failed to fetch audit logs');
     return res.json();
   },
 
   async createModel(data: Partial<ModelRecord>): Promise<ModelRecord> {
-    const res = await fetch('/api/v1/models', {
+    const res = await fetch(apiUrl('/api/v1/models'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -154,7 +162,7 @@ export const api = {
   },
 
   async testModelConnection(endpointUrl: string, authType = 'none', authToken = ''): Promise<any> {
-    const res = await fetch('/api/v1/models/test-connection', {
+    const res = await fetch(apiUrl('/api/v1/models/test-connection'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ endpointUrl, authType, authToken }),
@@ -164,7 +172,7 @@ export const api = {
   },
 
   async getPublicData(): Promise<PublicDataFeedState> {
-    const res = await fetch('/api/v1/public-data');
+    const res = await fetch(apiUrl('/api/v1/public-data'));
     if (!res.ok) throw new Error('Failed to fetch public environmental telemetry');
     return res.json();
   },
@@ -174,7 +182,7 @@ export const api = {
     engine: 'gemini-3.8-flash' | 'deterministic-expert';
     evidenceCount: number;
   }> {
-    const res = await fetch('/api/v1/investigate', {
+    const res = await fetch(apiUrl('/api/v1/investigate'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question, modelId }),
@@ -184,7 +192,7 @@ export const api = {
   },
 
   async compareVersions(modelId: string): Promise<any> {
-    const res = await fetch(`/api/v1/compare?model_id=${encodeURIComponent(modelId)}`);
+    const res = await fetch(apiUrl(`/api/v1/compare?model_id=${encodeURIComponent(modelId)}`));
     if (!res.ok) throw new Error('Failed to compare model versions');
     return res.json();
   },
@@ -196,7 +204,7 @@ export const api = {
     trafficSurgeFactor: number;
     latencyMultiplier: number;
   }): Promise<any> {
-    const res = await fetch('/api/v1/simulate', {
+    const res = await fetch(apiUrl('/api/v1/simulate'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -208,7 +216,7 @@ export const api = {
   async ingestPrediction(data: Partial<PredictionEvent> | Partial<PredictionEvent>[]): Promise<any> {
     const isBatch = Array.isArray(data);
     const url = isBatch ? '/api/v1/events/batch' : '/api/v1/events';
-    const res = await fetch(url, {
+    const res = await fetch(apiUrl(url), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
